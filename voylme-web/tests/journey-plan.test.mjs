@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { buildTimeline, budgetCategories, budgetMinor, calculateBudget } from "../lib/voylme/discovery/journey-plan.ts";
+const trip={kind:"trip",language:"en",currency:"AED",origin:"Dubai",destination:"Istanbul",flight:{departureDate:"2027-01-10",returnDate:"2027-01-16",direction:"round-trip"},stay:{checkIn:"2027-01-10",checkOut:"2027-01-16"}};
+const empty=()=>Object.fromEntries(budgetCategories.map(x=>[x,""]));
+test("timeline orders planned dates and keeps same-day travel sequence",()=>{assert.deepEqual(buildTimeline(trip).map(x=>x.id),["departure","check-in","check-out","return"]); assert.equal(buildTimeline(trip)[0].detail,"Dubai → Istanbul")});
+test("one-way and stay-only do not fabricate events",()=>{assert.deepEqual(buildTimeline({...trip,flight:{departureDate:"2027-01-10"},stay:undefined}).map(x=>x.id),["departure"]);assert.deepEqual(buildTimeline({...trip,flight:undefined}).map(x=>x.id),["check-in","check-out"]);assert.deepEqual(buildTimeline({...trip,flight:undefined,stay:undefined}),[])});
+test("exact integer currency math",()=>{assert.equal(budgetMinor("0.10",2),10);assert.equal(budgetMinor("0.20",2),20);assert.equal(budgetMinor("50",0),50);assert.equal(budgetMinor("1.005",3),1005);assert.equal(budgetMinor("",2),0)});
+test("invalid or excessive precision is rejected",()=>{for (const value of ["-1","2.345","1e3","NaN","Infinity","1,000","1000000000000"]) assert.equal(budgetMinor(value,2),null,value);assert.equal(budgetMinor("1.2",0),null)});
+test("budget sum, ceiling, remaining and over-budget are exact",()=>{const values={...empty(),Flights:"1400.20",Stays:"2200.10",Activities:"500.70"};let r=calculateBudget(values,"AED",500000);assert.equal(r.totalMinor,410100);assert.equal(r.remainingMinor,89900);r=calculateBudget(values,"AED",400000);assert.equal(r.remainingMinor,-10100)});
+test("missing ceiling and invalid amounts are distinguished",()=>{assert.equal(calculateBudget(empty(),"AED").remainingMinor,null);assert.deepEqual(calculateBudget({...empty(),Flights:"1.234"},"AED",10000),{ok:false,invalid:["Flights"]})});

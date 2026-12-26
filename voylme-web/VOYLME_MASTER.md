@@ -216,3 +216,6 @@ After every completed phase:
 - Hero 1 (Landing Hero) is postponed until the entire project is completed and deployed.
 - Hero 2 (Services Visual Section: Flights, Hotels, Cars, Activities, Insurance, Yachts) is developed during Homepage V3.
 
+
+## R3 — 26 December 2026 (active development addendum)
+The owner authorized beginning implementation with the R3 plan and progress reporting. Preserve the historical sections above and approved logo/assets. For this new dark-only, English-first, GitHub/Codex-based workstream, read [VOYLME_MASTER_R3_PROPOSED.md](./VOYLME_MASTER_R3_PROPOSED.md) first and then [VOYLME_PROGRESS.md](./VOYLME_PROGRESS.md) and [VOYLME_SCREEN_PROGRESS.json](./VOYLME_SCREEN_PROGRESS.json). R3 directives supersede conflicting historical Termux-only, light-page, and legacy-complete assumptions in the development preview. Scope and detailed UI remain subject to owner review; 103 logical screens and 16 preview targets form the recorded progress denominator. Do not delete prior approved references. No purchases, production deployment, real payment, supplier ticket issuance or commercial release until required approvals and evidence pass. The current branch is dev/r2-experience, not main.

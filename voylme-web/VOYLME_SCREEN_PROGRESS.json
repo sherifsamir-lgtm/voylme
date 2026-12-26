@@ -1,0 +1,840 @@
+{
+  "date": "2026-12-26",
+  "batch": "R3-BATCH-001",
+  "baselineCommit": "5a24e80d1312a00196df805eee1fa8024d5f2efa",
+  "basis": "103 logical screens as proposed in Master R3 and owner approved to begin; 16 preview target screens; counts are verified prototype coverage, not production readiness",
+  "plannedScreens": 103,
+  "previewTargetScreens": 16,
+  "previousVerifiedPreviewScreens": 3,
+  "verifiedPreviewScreens": 8,
+  "previewCoveragePercent": 50.0,
+  "allPlannedScreenPrototypeCoveragePercent": 7.77,
+  "productionAcceptedScreens": 0,
+  "modules": [
+    {
+      "module": "CORE",
+      "name": "Foundation / navigation",
+      "planned": 10,
+      "verifiedPreview": 1,
+      "prototypeCoveragePercent": 10.0,
+      "productionAccepted": 0
+    },
+    {
+      "module": "JRN",
+      "name": "Companion / trip builder",
+      "planned": 12,
+      "verifiedPreview": 5,
+      "prototypeCoveragePercent": 41.67,
+      "productionAccepted": 0
+    },
+    {
+      "module": "FLT",
+      "name": "Flights",
+      "planned": 12,
+      "verifiedPreview": 0,
+      "prototypeCoveragePercent": 0.0,
+      "productionAccepted": 0
+    },
+    {
+      "module": "STY",
+      "name": "Stay",
+      "planned": 7,
+      "verifiedPreview": 0,
+      "prototypeCoveragePercent": 0.0,
+      "productionAccepted": 0
+    },
+    {
+      "module": "MOB",
+      "name": "Mobility",
+      "planned": 6,
+      "verifiedPreview": 0,
+      "prototypeCoveragePercent": 0.0,
+      "productionAccepted": 0
+    },
+    {
+      "module": "MAR",
+      "name": "Marine",
+      "planned": 6,
+      "verifiedPreview": 0,
+      "prototypeCoveragePercent": 0.0,
+      "productionAccepted": 0
+    },
+    {
+      "module": "ACT",
+      "name": "Activities",
+      "planned": 6,
+      "verifiedPreview": 0,
+      "prototypeCoveragePercent": 0.0,
+      "productionAccepted": 0
+    },
+    {
+      "module": "SVC",
+      "name": "Travel services",
+      "planned": 5,
+      "verifiedPreview": 0,
+      "prototypeCoveragePercent": 0.0,
+      "productionAccepted": 0
+    },
+    {
+      "module": "BKG",
+      "name": "Bookings / tickets / transactions",
+      "planned": 12,
+      "verifiedPreview": 2,
+      "prototypeCoveragePercent": 16.67,
+      "productionAccepted": 0
+    },
+    {
+      "module": "ACC",
+      "name": "Account / help",
+      "planned": 9,
+      "verifiedPreview": 0,
+      "prototypeCoveragePercent": 0.0,
+      "productionAccepted": 0
+    },
+    {
+      "module": "ADM",
+      "name": "Administration / finance",
+      "planned": 18,
+      "verifiedPreview": 0,
+      "prototypeCoveragePercent": 0.0,
+      "productionAccepted": 0
+    }
+  ],
+  "screens": [
+    {
+      "id": "CORE-01",
+      "name": "Welcome / onboarding",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "CORE-02",
+      "name": "VOYLME home / travel companion",
+      "previewTarget": true,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "CORE-03",
+      "name": "Manual search hub",
+      "previewTarget": true,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "CORE-04",
+      "name": "Service directory",
+      "previewTarget": true,
+      "status": "verified-functional-prototype",
+      "productionAccepted": false
+    },
+    {
+      "id": "CORE-05",
+      "name": "Destination discovery",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "CORE-06",
+      "name": "Currency & display settings",
+      "previewTarget": true,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "CORE-07",
+      "name": "Notifications inbox",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "CORE-08",
+      "name": "Saved destinations / offers",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "CORE-09",
+      "name": "Consent preferences",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "CORE-10",
+      "name": "Offline / unavailable recovery",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "JRN-01",
+      "name": "Plan with companion",
+      "previewTarget": true,
+      "status": "verified-functional-prototype",
+      "productionAccepted": false
+    },
+    {
+      "id": "JRN-02",
+      "name": "Editable trip brief",
+      "previewTarget": true,
+      "status": "verified-functional-prototype",
+      "productionAccepted": false
+    },
+    {
+      "id": "JRN-03",
+      "name": "Journey readiness checklist",
+      "previewTarget": true,
+      "status": "verified-functional-prototype",
+      "productionAccepted": false
+    },
+    {
+      "id": "JRN-04",
+      "name": "Voice companion / permission controls",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "JRN-05",
+      "name": "Itinerary timeline",
+      "previewTarget": true,
+      "status": "verified-functional-prototype",
+      "productionAccepted": false
+    },
+    {
+      "id": "JRN-06",
+      "name": "Trip route map",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "JRN-07",
+      "name": "Trip budget and cost breakdown",
+      "previewTarget": true,
+      "status": "verified-functional-prototype",
+      "productionAccepted": false
+    },
+    {
+      "id": "JRN-08",
+      "name": "Compare generated trip alternatives",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "JRN-09",
+      "name": "Shared trip / collaborators",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "JRN-10",
+      "name": "In-trip assistance dashboard",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "JRN-11",
+      "name": "Airport guidance / wayfinding",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "JRN-12",
+      "name": "Trip recap / feedback",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "FLT-01",
+      "name": "Flight search",
+      "previewTarget": true,
+      "status": "legacy-unverified",
+      "productionAccepted": false
+    },
+    {
+      "id": "FLT-02",
+      "name": "Flight results",
+      "previewTarget": false,
+      "status": "legacy-unverified",
+      "productionAccepted": false
+    },
+    {
+      "id": "FLT-03",
+      "name": "Flight filters / sort",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "FLT-04",
+      "name": "Flight details / fare options",
+      "previewTarget": false,
+      "status": "legacy-unverified",
+      "productionAccepted": false
+    },
+    {
+      "id": "FLT-05",
+      "name": "Reprice / availability changes",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "FLT-06",
+      "name": "Fare / baggage rules",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "FLT-07",
+      "name": "Passenger details",
+      "previewTarget": false,
+      "status": "legacy-unverified",
+      "productionAccepted": false
+    },
+    {
+      "id": "FLT-08",
+      "name": "Seat map / seat selection",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "FLT-09",
+      "name": "Baggage & extras",
+      "previewTarget": false,
+      "status": "legacy-unverified",
+      "productionAccepted": false
+    },
+    {
+      "id": "FLT-10",
+      "name": "Review flight selection",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "FLT-11",
+      "name": "Flight status / disruptions",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "FLT-12",
+      "name": "Airline check-in handoff",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "STY-01",
+      "name": "Stay search",
+      "previewTarget": true,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "STY-02",
+      "name": "Stay results",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "STY-03",
+      "name": "Stay filters / map",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "STY-04",
+      "name": "Property details",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "STY-05",
+      "name": "Room and rate selection",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "STY-06",
+      "name": "Stay review / provider handoff",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "STY-07",
+      "name": "Stay reservation management",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "MOB-01",
+      "name": "Mobility search / transfer type",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "MOB-02",
+      "name": "Car / transfer results",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "MOB-03",
+      "name": "Vehicle / transfer details",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "MOB-04",
+      "name": "Rental extras & requirements",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "MOB-05",
+      "name": "Mobility review / provider handoff",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "MOB-06",
+      "name": "Rental / transfer management",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "MAR-01",
+      "name": "Marine search / departure",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "MAR-02",
+      "name": "Vessel / voyage results",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "MAR-03",
+      "name": "Vessel / operator detail",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "MAR-04",
+      "name": "Group, itinerary & safety requirements",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "MAR-05",
+      "name": "Marine review / provider handoff",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "MAR-06",
+      "name": "Marine reservation management",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ACT-01",
+      "name": "Activity search / destination",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ACT-02",
+      "name": "Activity results / filters",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ACT-03",
+      "name": "Experience detail",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ACT-04",
+      "name": "Date, participant & option selection",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ACT-05",
+      "name": "Activity review / provider handoff",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ACT-06",
+      "name": "Activity reservation management",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "SVC-01",
+      "name": "Travel services catalog",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "SVC-02",
+      "name": "Service search / eligibility",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "SVC-03",
+      "name": "Service details / disclosure",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "SVC-04",
+      "name": "Service review / provider handoff",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "SVC-05",
+      "name": "Service order / support",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "BKG-01",
+      "name": "My bookings / status overview",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "BKG-02",
+      "name": "Unified order review",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "BKG-03",
+      "name": "Provider handoff / responsibility disclosure",
+      "previewTarget": true,
+      "status": "verified-functional-prototype",
+      "productionAccepted": false
+    },
+    {
+      "id": "BKG-04",
+      "name": "Payment checkout",
+      "previewTarget": false,
+      "status": "legacy-unverified",
+      "productionAccepted": false
+    },
+    {
+      "id": "BKG-05",
+      "name": "Pending / failed payment or confirmation",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "BKG-06",
+      "name": "Booking confirmation summary",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "BKG-07",
+      "name": "Interactive Digital E-Ticket / confirmation specimen",
+      "previewTarget": true,
+      "status": "verified-functional-prototype",
+      "productionAccepted": false
+    },
+    {
+      "id": "BKG-08",
+      "name": "Airline-issued boarding pass import / view",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "BKG-09",
+      "name": "Change / cancel booking",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "BKG-10",
+      "name": "Refund status / dispute support",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "BKG-11",
+      "name": "Receipt / invoice",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "BKG-12",
+      "name": "Travel documents / export / share",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ACC-01",
+      "name": "Sign-in / account registration",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ACC-02",
+      "name": "Account recovery / verification",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ACC-03",
+      "name": "Profile & traveler preferences",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ACC-04",
+      "name": "Privacy / data rights",
+      "previewTarget": true,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ACC-05",
+      "name": "Terms & affiliate disclosures",
+      "previewTarget": true,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ACC-06",
+      "name": "Help center / contact",
+      "previewTarget": true,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ACC-07",
+      "name": "Support case details",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ACC-08",
+      "name": "About VOYLME",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ACC-09",
+      "name": "Account security / sessions / deletion",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ADM-01",
+      "name": "Executive analytics dashboard",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ADM-02",
+      "name": "Funnel / conversion analytics",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ADM-03",
+      "name": "Users / cohorts / devices / countries",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ADM-04",
+      "name": "Destinations and sector performance",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ADM-05",
+      "name": "Supplier onboarding / approval registry",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ADM-06",
+      "name": "Supplier health / price freshness",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ADM-07",
+      "name": "Bookings / cancellations / no-shows",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ADM-08",
+      "name": "Order detail and support exceptions",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ADM-09",
+      "name": "Gross commission / payout status",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ADM-10",
+      "name": "Payments, refunds & chargebacks",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ADM-11",
+      "name": "Bank payout reconciliation",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ADM-12",
+      "name": "Currency / tax / invoice reporting",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ADM-13",
+      "name": "Cost, contribution and net margin",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ADM-14",
+      "name": "Finance exports / period close",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ADM-15",
+      "name": "Support operation / escalation",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ADM-16",
+      "name": "Role management / audit trail",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ADM-17",
+      "name": "Security / privacy / incident operations",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "ADM-18",
+      "name": "Usage, quotas, release readiness and design QA",
+      "previewTarget": false,
+      "status": "planned",
+      "productionAccepted": false
+    }
+  ],
+  "evidence": {
+    "unitTestsPassed": 33,
+    "unitTestsFailed": 0,
+    "build": "passed",
+    "browserViewports": [
+      "1440x1000",
+      "390x844",
+      "360x780"
+    ],
+    "httpSecurityRoutesChecked": 6,
+    "browserReport": "docs/evidence/R3-BATCH-001-browser.json"
+  },
+  "commercialRelease": "blocked",
+  "newPaidServices": 0
+}

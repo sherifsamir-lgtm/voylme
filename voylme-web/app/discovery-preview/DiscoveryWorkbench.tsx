@@ -8,6 +8,7 @@ import { extractTripCommand, type TripDraftPatch } from "@/lib/voylme/discovery/
 import { validateTripRequest, type TripRequest, type Issue, type TravelKind, type FlightDirection, type Language } from "@/lib/voylme/discovery/trip-request";
 import baseStyles from "./workbench.module.css";
 import journeyStyles from "../journey-preview/journey.module.css";
+import JourneyPlanTools from "../journey-preview/components/JourneyPlanTools";
 
 type Draft = Required<TripDraftPatch>;
 const emptyDraft = (): Draft => ({
@@ -303,6 +304,7 @@ export default function DiscoveryWorkbench({variant="workbench"}:{variant?:"work
             <div className={styles.supplierNote}><span className={styles.pendingDot}/><div><strong>{t.pending}</strong><p>{t.noQuotes}</p></div></div>
           </div>
         </section>
+        {isJourney&&<JourneyPlanTools key={confirmed?JSON.stringify(confirmed):"unconfirmed"} trip={confirmed} onSelectService={kind=>{selectKind(kind);goTo("brief");}}/>}
       </main>
       <footer className={styles.footer}>{t.privacy}{isJourney&&<span className={journeyStyles.referenceNote}>Mascot artwork: <a href="https://www.figma.com/community/file/1555813848646910247/wingly-private-flights-booking-app-ui-mobile-web-design" target="_blank" rel="noreferrer">Irina Poliakova (Wingly)</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · Used in an adapted VOYLME interface.</span>}</footer>
       {isJourney&&<nav className={journeyStyles.mobileNav} aria-label="Journey sections">
