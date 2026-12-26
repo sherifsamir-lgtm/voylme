@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, BedDouble, CalendarDays, Check, CircleAlert, ClipboardCopy, Globe2, MapPin, Mic, Plane, RotateCcw, Send, Wallet, Waypoints, X } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, BedDouble, CalendarDays, Check, CircleAlert, ClipboardCopy, Globe2, MapPin, Mic, Plane, RotateCcw, Send, Wallet, Waypoints, X, Compass, ListChecks, Sparkles, Luggage, ShieldCheck, Route } from "lucide-react";
 import { VOYLME_CURRENCIES } from "@/lib/voylme/currency/currencies";
 import { extractTripCommand, type TripDraftPatch } from "@/lib/voylme/discovery/command";
 import { validateTripRequest, type TripRequest, type Issue, type TravelKind, type FlightDirection, type Language } from "@/lib/voylme/discovery/trip-request";
-import styles from "./workbench.module.css";
+import baseStyles from "./workbench.module.css";
+import journeyStyles from "../journey-preview/journey.module.css";
 
 type Draft = Required<TripDraftPatch>;
 const emptyDraft = (): Draft => ({
@@ -98,7 +99,21 @@ function inputRequest(draft:Draft, language:Language): unknown {
   };
 }
 
-export default function DiscoveryWorkbench(){
+export default function DiscoveryWorkbench({variant="workbench"}:{variant?:"workbench"|"journey"}={}){
+  const isJourney=variant==="journey";
+  const styles=isJourney?journeyStyles:baseStyles;
+  const [checklist,setChecklist]=useState<string[]>([]);
+  const [journeyTab,setJourneyTab]=useState<"plan"|"brief"|"journey">("plan");
+  const checklistItems=[
+    {id:"docs",label:"Check passport and entry requirements"},
+    {id:"booking",label:"Verify booking details with providers"},
+    {id:"bags",label:"Review baggage and essential items"},
+    {id:"airport",label:"Check airport, terminal and ground transport"}
+  ];
+  function goTo(section:"plan"|"brief"|"journey"){
+    setJourneyTab(section);
+    document.getElementById(section==="plan"?"plan":section==="brief"?"trip-brief":"journey-overview")?.scrollIntoView({behavior:"smooth",block:"start"});
+  }
   const [lang,setLang]=useState<Language>("en");
   const [draft,setDraft]=useState<Draft>(emptyDraft);
   const [command,setCommand]=useState("");
@@ -131,7 +146,7 @@ export default function DiscoveryWorkbench(){
     revise({kind,...(kind==="trip"?{direction:"round-trip" as FlightDirection}:{})});
   }
   function reset(){
-    recognition.current?.abort();setListening(false);setDraft(emptyDraft());setCommand("");setIssues([]);setConfirmed(null);setCommandMessage(null);setDetected(0);setCopyStatus(null);setVoiceError(false);
+    recognition.current?.abort();setListening(false);setDraft(emptyDraft());setCommand("");setIssues([]);setConfirmed(null);setCommandMessage(null);setDetected(0);setCopyStatus(null);setVoiceError(false);setChecklist([]);
   }
   function parseCommand(){
     const patch=extractTripCommand(command);
@@ -189,24 +204,40 @@ export default function DiscoveryWorkbench(){
   const money= draft.budget && Number.isFinite(Number(draft.budget)) && Number(draft.budget)>0
     ? new Intl.NumberFormat(lang==="ar"?"ar-AE":"en-AE",{style:"currency",currency:draft.currency,maximumFractionDigits:2}).format(Number(draft.budget)) : t.unset;
   return (
-    <div className={styles.workspace} dir={lang==="ar"?"rtl":"ltr"}>
+    <div className={styles.workspace} dir={lang==="ar"?"rtl":"ltr"} data-variant={variant}>
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Image src="/brand/voylme-logo-clean.png" alt="Voylme — Your Personal Travel Assistant" width={625} height={249} priority className={styles.logo}/>
+          {isJourney&&<nav className={journeyStyles.desktopNav} aria-label="Journey sections">
+            <button type="button" aria-pressed={journeyTab==="plan"} onClick={()=>goTo("plan")}><Compass size={18}/>Plan</button>
+            <button type="button" aria-pressed={journeyTab==="brief"} onClick={()=>goTo("brief")}><ListChecks size={18}/>Trip brief</button>
+            <button type="button" aria-pressed={journeyTab==="journey"} onClick={()=>goTo("journey")}><Route size={18}/>Journey</button>
+          </nav>}
           <div className={styles.headerRight}>
             <span className={styles.previewLabel}><span/>{t.preview}</span>
-            <button type="button" className={styles.language} onClick={()=>{setLang(lang==="en"?"ar":"en");setConfirmed(null);setIssues([]);setCopyStatus(null);}} aria-label={t.changeLanguage}><Globe2 size={17}/>{lang==="en"?"العربية":"EN"}</button>
+            {!isJourney&&<button type="button" className={styles.language} onClick={()=>{setLang(lang==="en"?"ar":"en");setConfirmed(null);setIssues([]);setCopyStatus(null);}} aria-label={t.changeLanguage}><Globe2 size={17}/>{lang==="en"?"العربية":"EN"}</button>}
           </div>
         </div>
       </header>
       <main className={styles.main}>
         <div className={styles.commandColumn}>
-          <section className={styles.hero}>
-            <div className={styles.heroContent}>
+          <section id="plan" className={styles.hero}>
+            {isJourney?<div className={journeyStyles.assistantHero}>
+              <div className={journeyStyles.assistantText}>
+                <div className={journeyStyles.assistantLabel}><Sparkles size={15}/> Your travel assistant</div>
+                <h1>Where to<br/>next<span>?</span></h1>
+                <p>Tell me your plans. Let's shape the entire journey, not just the booking.</p>
+                <div className={journeyStyles.assistantServices}><Plane size={17}/> Flights <span/> <BedDouble size={17}/> Stays</div>
+              </div>
+              <div className={journeyStyles.mascotArea}>
+                <div className={journeyStyles.mascotHalo}/>
+                <Image src="/journey-assets/wingly-bear.png" alt="Travel companion bear" width={330} height={400} priority unoptimized className={journeyStyles.mascot}/>
+              </div>
+            </div>:<div className={styles.heroContent}>
               <div className={styles.heroIcon}><Waypoints size={25}/></div>
               <h1>{t.headline}</h1><p>{t.sub}</p>
               <div className={styles.heroPath} aria-hidden="true"><span/><i/><span/><i/><span/></div>
-            </div>
+            </div>}
             <div className={styles.command}>
               <div className={styles.commandLabel}><label htmlFor="travel-command">{t.composer}</label>{command&&<button type="button" aria-label={t.clear} onClick={()=>{setCommand("");setCommandMessage(null);setDetected(0);}} className={styles.clear}><X size={16}/></button>}</div>
               <textarea id="travel-command" placeholder={t.placeholder} value={command} onChange={e=>{setCommand(e.target.value);setCommandMessage(null);setDetected(0);}} maxLength={2000} rows={4}/>
@@ -220,7 +251,7 @@ export default function DiscoveryWorkbench(){
           <div className={styles.examples}><span>{t.examples}</span>{(["trip","flight","stay"] as const).map((kind,i)=><button type="button" key={kind} onClick={()=>{setCommand(example(lang,kind));setCommandMessage(null);setDetected(0);}}>{i===0?<Waypoints size={15}/>:i===1?<Plane size={15}/>:<BedDouble size={15}/>} {kind==="trip"?t.full:kind==="flight"?t.flight:t.stay}</button>)}</div>
           {commandMessage&&<div className={styles.commandStatus} role="status">{commandMessage==="updated"?<Check size={20}/>:<CircleAlert size={20}/>}<div>{commandMessage==="updated"?t.updated:t.noMatch}{detected>0&&<small>{detected} {t.count}</small>}</div><button type="button" className={styles.jump} onClick={()=>briefRef.current?.scrollIntoView({behavior:"smooth",block:"start"})} aria-label={t.brief}><ArrowDown size={19}/></button></div>}
           <p className={styles.notice}>{t.local}</p>
-          <section className={styles.journey}>
+          <section id="journey-overview" className={styles.journey}>
             <div className={styles.journeyHeader}><div><h2>{t.connected}</h2><p>{t.connectedSub}</p></div><Waypoints size={25}/></div>
             <div className={styles.routeVisual}><div><MapPin size={17}/><strong>{hasFlight?(draft.origin||t.unset):t.stay}</strong></div><span/><ArrowRight size={20}/><span/><div><MapPin size={17}/><strong>{draft.destination||t.unset}</strong></div></div>
             <div className={styles.journeyCards}>
@@ -228,6 +259,12 @@ export default function DiscoveryWorkbench(){
               <div className={styles.serviceCard}><span className={styles.serviceIcon}><BedDouble size={22}/></span><div><h3>{t.hotels}</h3><p>{hasStay?t.included:t.notRequested}</p><small>{hasStay?t.waiting:"—"}</small></div>{hasStay&&<span className={styles.pendingDot}/>}</div>
             </div>
             <div className={styles.budgetOverview}><Wallet size={22}/><div><span>{t.requestedBudget}</span><strong>{money}</strong></div></div>
+            {isJourney&&<div className={journeyStyles.checklist}>
+              <div className={journeyStyles.checklistHead}><div><h3><ShieldCheck size={20}/> Travel readiness</h3><p>Personal checklist, not verified booking status.</p></div><strong>{checklist.length}/{checklistItems.length}</strong></div>
+              <div className={journeyStyles.checkProgress} role="progressbar" aria-label="Travel readiness checklist" aria-valuenow={checklist.length} aria-valuemin={0} aria-valuemax={checklistItems.length}><div style={{width:checklist.length/checklistItems.length*100+"%"}}/></div>
+              {checklistItems.map(item=><label key={item.id} className={journeyStyles.checkItem}><input type="checkbox" checked={checklist.includes(item.id)} onChange={e=>setChecklist(old=>e.target.checked?[...old,item.id]:old.filter(id=>id!==item.id))}/><span>{item.label}</span></label>)}
+              <div className={journeyStyles.airportNote}><Luggage size={21}/><div><strong>At the airport</strong><span>Live gate alerts and indoor navigation are planned; no live tracking in this preview.</span></div></div>
+            </div>}
           </section>
         </div>
         <section ref={briefRef} id="trip-brief" className={styles.brief}>
@@ -267,7 +304,12 @@ export default function DiscoveryWorkbench(){
           </div>
         </section>
       </main>
-      <footer className={styles.footer}>{t.privacy}</footer>
+      <footer className={styles.footer}>{t.privacy}{isJourney&&<span className={journeyStyles.referenceNote}>Mascot artwork: <a href="https://www.figma.com/community/file/1555813848646910247/wingly-private-flights-booking-app-ui-mobile-web-design" target="_blank" rel="noreferrer">Irina Poliakova (Wingly)</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · Used in an adapted VOYLME interface.</span>}</footer>
+      {isJourney&&<nav className={journeyStyles.mobileNav} aria-label="Journey sections">
+        <button type="button" aria-pressed={journeyTab==="plan"} onClick={()=>goTo("plan")}><Compass size={22}/><span>Plan</span></button>
+        <button type="button" aria-pressed={journeyTab==="brief"} onClick={()=>goTo("brief")}><ListChecks size={22}/><span>Trip brief</span></button>
+        <button type="button" aria-pressed={journeyTab==="journey"} onClick={()=>goTo("journey")}><Route size={22}/><span>Journey</span></button>
+      </nav>}
     </div>
   );
 }
