@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "viewport": "390x844",
+  "verified": [
+    "Home images",
+    "Female selection",
+    "Stay wardrobe",
+    "journey route",
+    "embedded video source",
+    "no JS errors"
+  ],
+  "video": {
+    "embedded": true,
+    "srcLength": 6522458
+  },
+  "limits": "Hardware microphone and H264 browser decoding not checked"
+}

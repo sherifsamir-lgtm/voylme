@@ -1,0 +1,110 @@
+{
+  "security": [
+    {
+      "route": "/experience-preview",
+      "noindex": true,
+      "noStore": true,
+      "postRejected": true
+    },
+    {
+      "route": "/splash-review",
+      "noindex": true,
+      "noStore": true,
+      "postRejected": true
+    }
+  ],
+  "results": [
+    {
+      "viewport": "desktop",
+      "passed": true,
+      "checks": [
+        "CORE-02",
+        "ACC-03",
+        "CORE-06 controls",
+        "CORE-03",
+        "six dedicated manual request prototypes",
+        "BKG-01",
+        "JRN-04 controls/text fallback",
+        "CORE-08",
+        "CORE-05",
+        "manual comparison",
+        "JRN-07 regression",
+        "ACC-06",
+        "ACC-05",
+        "ACC-04 reset",
+        "RTL",
+        "no overflow",
+        "no JS errors"
+      ]
+    },
+    {
+      "viewport": "tablet",
+      "passed": true,
+      "checks": [
+        "CORE-02",
+        "ACC-03",
+        "CORE-06 controls",
+        "CORE-03",
+        "six dedicated manual request prototypes",
+        "BKG-01",
+        "JRN-04 controls/text fallback",
+        "CORE-08",
+        "CORE-05",
+        "manual comparison",
+        "JRN-07 regression",
+        "ACC-06",
+        "ACC-05",
+        "ACC-04 reset",
+        "RTL",
+        "no overflow",
+        "no JS errors"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "passed": true,
+      "checks": [
+        "CORE-02",
+        "ACC-03",
+        "CORE-06 controls",
+        "CORE-03",
+        "six dedicated manual request prototypes",
+        "BKG-01",
+        "JRN-04 controls/text fallback",
+        "CORE-08",
+        "CORE-05",
+        "manual comparison",
+        "JRN-07 regression",
+        "ACC-06",
+        "ACC-05",
+        "ACC-04 reset",
+        "RTL",
+        "no overflow",
+        "no JS errors"
+      ]
+    },
+    {
+      "viewport": "compact",
+      "passed": true,
+      "checks": [
+        "CORE-02",
+        "ACC-03",
+        "CORE-06 controls",
+        "CORE-03",
+        "six dedicated manual request prototypes",
+        "BKG-01",
+        "JRN-04 controls/text fallback",
+        "CORE-08",
+        "CORE-05",
+        "manual comparison",
+        "JRN-07 regression",
+        "ACC-06",
+        "ACC-05",
+        "ACC-04 reset",
+        "RTL",
+        "no overflow",
+        "no JS errors"
+      ]
+    }
+  ]
+}

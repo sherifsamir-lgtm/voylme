@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-26",
-  "batch": "R3-BATCH-001",
-  "baselineCommit": "5a24e80d1312a00196df805eee1fa8024d5f2efa",
+  "date": "2026-12-30",
+  "batch": "R3-BATCH-002",
+  "baselineCommit": "e905553948e4015ba85323f6beb6844282a57e23",
   "basis": "103 logical screens as proposed in Master R3 and owner approved to begin; 16 preview target screens; counts are verified prototype coverage, not production readiness",
   "plannedScreens": 103,
   "previewTargetScreens": 16,
-  "previousVerifiedPreviewScreens": 3,
-  "verifiedPreviewScreens": 8,
-  "previewCoveragePercent": 50.0,
-  "allPlannedScreenPrototypeCoveragePercent": 7.77,
+  "previousVerifiedPreviewScreens": 8,
+  "verifiedPreviewScreens": 13,
+  "previewCoveragePercent": 81.25,
+  "allPlannedScreenPrototypeCoveragePercent": 17.48,
   "productionAcceptedScreens": 0,
   "modules": [
     {
       "module": "CORE",
       "name": "Foundation / navigation",
       "planned": 10,
-      "verifiedPreview": 1,
-      "prototypeCoveragePercent": 10.0,
+      "verifiedPreview": 5,
+      "prototypeCoveragePercent": 50.0,
       "productionAccepted": 0
     },
     {
       "module": "JRN",
       "name": "Companion / trip builder",
       "planned": 12,
-      "verifiedPreview": 5,
-      "prototypeCoveragePercent": 41.67,
+      "verifiedPreview": 6,
+      "prototypeCoveragePercent": 50.0,
       "productionAccepted": 0
     },
     {
@@ -79,16 +79,16 @@
       "module": "BKG",
       "name": "Bookings / tickets / transactions",
       "planned": 12,
-      "verifiedPreview": 2,
-      "prototypeCoveragePercent": 16.67,
+      "verifiedPreview": 3,
+      "prototypeCoveragePercent": 25.0,
       "productionAccepted": 0
     },
     {
       "module": "ACC",
       "name": "Account / help",
       "planned": 9,
-      "verifiedPreview": 0,
-      "prototypeCoveragePercent": 0.0,
+      "verifiedPreview": 4,
+      "prototypeCoveragePercent": 44.44,
       "productionAccepted": 0
     },
     {
@@ -106,21 +106,24 @@
       "name": "Welcome / onboarding",
       "previewTarget": false,
       "status": "planned",
-      "productionAccepted": false
+      "productionAccepted": false,
+      "partialPreviewEvidence": "Guest preferences setup only"
     },
     {
       "id": "CORE-02",
       "name": "VOYLME home / travel companion",
       "previewTarget": true,
-      "status": "planned",
-      "productionAccepted": false
+      "status": "verified-functional-prototype",
+      "productionAccepted": false,
+      "evidence": "Home: responsive original logo/hero + approved companion"
     },
     {
       "id": "CORE-03",
       "name": "Manual search hub",
       "previewTarget": true,
-      "status": "planned",
-      "productionAccepted": false
+      "status": "verified-functional-prototype",
+      "productionAccepted": false,
+      "evidence": "Manual service hub and six validated planning forms; no provider queries"
     },
     {
       "id": "CORE-04",
@@ -133,15 +136,17 @@
       "id": "CORE-05",
       "name": "Destination discovery",
       "previewTarget": false,
-      "status": "planned",
-      "productionAccepted": false
+      "status": "verified-functional-prototype",
+      "productionAccepted": false,
+      "evidence": "Selectable destination discovery; missing original destination photos documented"
     },
     {
       "id": "CORE-06",
       "name": "Currency & display settings",
       "previewTarget": true,
       "status": "planned",
-      "productionAccepted": false
+      "productionAccepted": false,
+      "partialPreviewEvidence": "Currency/language controls in profile but no standalone display settings screen"
     },
     {
       "id": "CORE-07",
@@ -154,15 +159,17 @@
       "id": "CORE-08",
       "name": "Saved destinations / offers",
       "previewTarget": false,
-      "status": "planned",
-      "productionAccepted": false
+      "status": "verified-functional-prototype",
+      "productionAccepted": false,
+      "evidence": "Session-local save/remove destinations"
     },
     {
       "id": "CORE-09",
       "name": "Consent preferences",
       "previewTarget": false,
       "status": "planned",
-      "productionAccepted": false
+      "productionAccepted": false,
+      "partialPreviewEvidence": "Microphone consent control, not standalone settings"
     },
     {
       "id": "CORE-10",
@@ -196,8 +203,9 @@
       "id": "JRN-04",
       "name": "Voice companion / permission controls",
       "previewTarget": false,
-      "status": "planned",
-      "productionAccepted": false
+      "status": "verified-functional-prototype",
+      "productionAccepted": false,
+      "evidence": "Voice permission controls and typed fallback; hardware recognition and TTS unverified"
     },
     {
       "id": "JRN-05",
@@ -225,7 +233,8 @@
       "name": "Compare generated trip alternatives",
       "previewTarget": false,
       "status": "planned",
-      "productionAccepted": false
+      "productionAccepted": false,
+      "partialPreviewEvidence": "Manual user-entered quote comparison only"
     },
     {
       "id": "JRN-09",
@@ -260,7 +269,8 @@
       "name": "Flight search",
       "previewTarget": true,
       "status": "legacy-unverified",
-      "productionAccepted": false
+      "productionAccepted": false,
+      "partialPreviewEvidence": "Dedicated flight request form without supplier search"
     },
     {
       "id": "FLT-02",
@@ -344,7 +354,8 @@
       "name": "Stay search",
       "previewTarget": true,
       "status": "planned",
-      "productionAccepted": false
+      "productionAccepted": false,
+      "partialPreviewEvidence": "Dedicated stay request form without supplier search"
     },
     {
       "id": "STY-02",
@@ -393,7 +404,8 @@
       "name": "Mobility search / transfer type",
       "previewTarget": false,
       "status": "planned",
-      "productionAccepted": false
+      "productionAccepted": false,
+      "partialPreviewEvidence": "Dedicated mobility request form without supplier search"
     },
     {
       "id": "MOB-02",
@@ -435,7 +447,8 @@
       "name": "Marine search / departure",
       "previewTarget": false,
       "status": "planned",
-      "productionAccepted": false
+      "productionAccepted": false,
+      "partialPreviewEvidence": "Dedicated marine request form without supplier search"
     },
     {
       "id": "MAR-02",
@@ -477,7 +490,8 @@
       "name": "Activity search / destination",
       "previewTarget": false,
       "status": "planned",
-      "productionAccepted": false
+      "productionAccepted": false,
+      "partialPreviewEvidence": "Dedicated activity request form without supplier search"
     },
     {
       "id": "ACT-02",
@@ -526,7 +540,8 @@
       "name": "Service search / eligibility",
       "previewTarget": false,
       "status": "planned",
-      "productionAccepted": false
+      "productionAccepted": false,
+      "partialPreviewEvidence": "Dedicated services request form without provider/catalog search"
     },
     {
       "id": "SVC-03",
@@ -553,8 +568,9 @@
       "id": "BKG-01",
       "name": "My bookings / status overview",
       "previewTarget": false,
-      "status": "planned",
-      "productionAccepted": false
+      "status": "verified-functional-prototype",
+      "productionAccepted": false,
+      "evidence": "Session-local draft overview and removal; no real booking records"
     },
     {
       "id": "BKG-02",
@@ -651,29 +667,33 @@
       "id": "ACC-03",
       "name": "Profile & traveler preferences",
       "previewTarget": false,
-      "status": "planned",
-      "productionAccepted": false
+      "status": "verified-functional-prototype",
+      "productionAccepted": false,
+      "evidence": "Independent companion/wardrobe/voice preferences; local guest only"
     },
     {
       "id": "ACC-04",
       "name": "Privacy / data rights",
       "previewTarget": true,
-      "status": "planned",
-      "productionAccepted": false
+      "status": "verified-functional-prototype",
+      "productionAccepted": false,
+      "evidence": "Local privacy controls and reset; no account-level rights system"
     },
     {
       "id": "ACC-05",
       "name": "Terms & affiliate disclosures",
       "previewTarget": true,
-      "status": "planned",
-      "productionAccepted": false
+      "status": "verified-functional-prototype",
+      "productionAccepted": false,
+      "evidence": "Preview-only terms and safe disclosures; no legal approval"
     },
     {
       "id": "ACC-06",
       "name": "Help center / contact",
       "previewTarget": true,
-      "status": "planned",
-      "productionAccepted": false
+      "status": "verified-functional-prototype",
+      "productionAccepted": false,
+      "evidence": "FAQ and help; no support ticket backend"
     },
     {
       "id": "ACC-07",
@@ -824,17 +844,22 @@
     }
   ],
   "evidence": {
-    "unitTestsPassed": 33,
+    "unitTestsPassed": 45,
     "unitTestsFailed": 0,
     "build": "passed",
     "browserViewports": [
       "1440x1000",
+      "768x1024",
       "390x844",
       "360x780"
     ],
-    "httpSecurityRoutesChecked": 6,
-    "browserReport": "docs/evidence/R3-BATCH-001-browser.json"
+    "httpSecurityRoutesChecked": 8,
+    "browserReport": "docs/evidence/R3-BATCH-002-browser.json",
+    "regressionReport": "docs/evidence/R3-BATCH-002-regression.json",
+    "commercialRelease": false
   },
   "commercialRelease": "blocked",
-  "newPaidServices": 0
+  "newPaidServices": 0,
+  "verifiedPrototypeScreens": 18,
+  "remainingUnverifiedOrPartialScreens": 85
 }

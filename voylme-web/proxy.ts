@@ -32,5 +32,5 @@ export function proxy(req: NextRequest) {
   return response;
 }
 export const config = {
-  matcher: ["/flights/:path*", "/journey-preview", "/discovery-preview"],
+  matcher: ["/flights/:path*", "/journey-preview", "/discovery-preview", "/experience-preview", "/splash-review"],
 };

@@ -1,0 +1,93 @@
+{
+  "security": [
+    {
+      "route": "/flights/passengers",
+      "status": 303,
+      "queryStripped": true,
+      "headers": true
+    },
+    {
+      "route": "/flights/extras",
+      "status": 303,
+      "queryStripped": true,
+      "headers": true
+    },
+    {
+      "route": "/flights/results",
+      "status": 303,
+      "queryStripped": true,
+      "headers": true
+    },
+    {
+      "route": "/flights/results/test",
+      "status": 303,
+      "queryStripped": true,
+      "headers": true
+    },
+    {
+      "route": "/flights/payment",
+      "queryStripped": true,
+      "postRejected": true,
+      "headers": true
+    },
+    {
+      "route": "/flights/confirmation",
+      "queryStripped": true,
+      "postRejected": true,
+      "headers": true
+    }
+  ],
+  "results": [
+    {
+      "viewport": "desktop",
+      "passed": true,
+      "journey": true,
+      "directory": true,
+      "timeline": true,
+      "budget": true,
+      "followUp": true,
+      "checklist": true,
+      "invalidDate": true,
+      "linkNavigation": true,
+      "safeHandoff": true,
+      "specimen": true,
+      "queryIgnored": true,
+      "noOverflow": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": "mobile",
+      "passed": true,
+      "journey": true,
+      "directory": true,
+      "timeline": true,
+      "budget": true,
+      "followUp": true,
+      "checklist": true,
+      "invalidDate": true,
+      "linkNavigation": true,
+      "safeHandoff": true,
+      "specimen": true,
+      "queryIgnored": true,
+      "noOverflow": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": "compact",
+      "passed": true,
+      "journey": true,
+      "directory": true,
+      "timeline": true,
+      "budget": true,
+      "followUp": true,
+      "checklist": true,
+      "invalidDate": true,
+      "linkNavigation": true,
+      "safeHandoff": true,
+      "specimen": true,
+      "queryIgnored": true,
+      "noOverflow": true,
+      "pageErrors": []
+    }
+  ]
+}
